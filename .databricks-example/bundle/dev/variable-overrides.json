@@ -1,0 +1,19 @@
+{
+  "deploy_config": {
+    "profile": "YOUR_PROFILE",
+    "dbfs_wheels_path": "/Volumes/YOUR_CATALOG/YOUR_SCHEMA/YOUR_VOLUME",
+    "app_name": "data-analyst-app",
+    "job_name": "csv_ingestion",
+    "cluster_id": "YOUR_CLUSTER_ID_OR_NULL_FOR_SERVERLESS"
+  },
+  "runtime_config": {
+    "catalog_utility": {
+      "catalog_name": "YOUR_CATALOG",
+      "schema_name": "YOUR_SCHEMA"
+    },
+    "delta_tables": {
+      "catalog_name": "YOUR_CATALOG",
+      "schema_name": "YOUR_DELTA_SCHEMA"
+    }
+  }
+}

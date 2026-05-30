@@ -1,0 +1,20 @@
+# Databricks Agent/Model deployment configuration
+# Deploys the AI agent to a Databricks serving endpoint (cluster-based)
+
+resources:
+  jobs:
+    deploy_data_analyst_agent:
+      name: deploy_data_analyst_agent
+
+      tasks:
+        - task_key: deploy_model
+          python_wheel_task:
+            package_name: cloud_databrick
+            entry_point: deploy_agent
+            named_parameters:
+              target: dev
+              wheel-path: ${var.deploy_config.dbfs_wheels_path}/${var.wheel_name}
+              requirements-path: ${var.deploy_config.dbfs_wheels_path}/${var.requirements_name}
+          libraries:
+            - whl: ${var.deploy_config.dbfs_wheels_path}/${var.wheel_name}
+          existing_cluster_id: ${var.deploy_config.cluster_id}

@@ -1,0 +1,23 @@
+command:
+  - uvicorn
+  - backend.main:app
+  - --host=0.0.0.0
+  - --port=8000
+
+env:
+  - name: SECRET_SCOPE
+    value: <REDACTED_SECRET_SCOPE>
+  - name: uc_catalog
+    value: <REDACTED_UC_CATALOG>
+  - name: uc_schema
+    value: <REDACTED_UC_SCHEMA>
+  - name: uc_volume
+    value: <REDACTED_UC_VOLUME>
+  - name: agent_endpoint_name
+    value: <REDACTED_AGENT_ENDPOINT_NAME>
+  - name: ingestion_job_id
+    value: "<REDACTED_INGESTION_JOB_ID>"
+  - name: warehouse_id
+    value: <REDACTED_SQL_WAREHOUSE_ID>
+  - name: log_level
+    value: DEBUG

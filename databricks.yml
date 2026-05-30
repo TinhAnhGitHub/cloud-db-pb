@@ -1,0 +1,46 @@
+# Databricks Asset Bundle configuration for cloud-databrick
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: cloud_databrick
+
+variables:
+  deploy_config:
+    type: complex
+    description: Deployment configuration (profile, paths, names)
+    default:
+      profile: TA
+      dbfs_wheels_path: null
+      app_name: data-analyst-app
+      app_path: src/cloud_databrick/app
+      job_name: csv_ingestion
+      cluster_id: null
+
+  wheel_name:
+    default: null
+    description: Wheel file name (set during build)
+
+  requirements_name:
+    default: null
+    description: Requirements file name (set during build)
+
+  runtime_config:
+    type: complex
+    description: Runtime configuration for jobs (catalog, schema, etc.)
+    default:
+      catalog_utility:
+        catalog_name: null
+        schema_name: null
+
+
+include:
+  - ./resources/app/deploy.yaml        # Databricks App
+  - ./resources/job/deploy.yaml        # Serverless job
+  - ./resources/agent/test.yaml        # Agent integration test job
+  - ./resources/agent/deploy.yaml      # Agent deployment job
+  - ./resources/job/deploy_cluster.yaml  # Cluster-based job
+
+# Deployment targets
+targets:
+  dev:
+    mode: development
+    default: true

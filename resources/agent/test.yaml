@@ -1,0 +1,79 @@
+# Databricks Agent/Model deployment configuration
+# Deploys the AI agent to a Databricks serving endpoint
+
+resources:
+  jobs:
+    data_analyst_agent_test_integration:
+      name: data_analyst_agent_test_integration
+
+      performance_target: PERFORMANCE_OPTIMIZED
+
+      tasks:
+        - task_key: data_analyst_agent_test_integration
+          python_wheel_task:
+            package_name: cloud_databrick
+            entry_point: data_analyst_agent_test_integration
+            named_parameters:
+              marker: integration
+              catalog: ${var.runtime_config.catalog_utility.catalog_name}
+              schema: ${var.runtime_config.catalog_utility.schema_name}
+              test_module: "cloud_databrick.tests"
+          environment_key: default
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "5"
+            dependencies:
+              - ${var.deploy_config.dbfs_wheels_path}/${var.wheel_name}
+              - -r ${var.deploy_config.dbfs_wheels_path}/${var.requirements_name}
+
+
+    data_analyst_agent_test_unit:
+      name: data_analyst_agent_test_unit
+
+      performance_target: PERFORMANCE_OPTIMIZED
+
+      tasks:
+        - task_key: data_analyst_agent_test_unit
+          python_wheel_task:
+            package_name: cloud_databrick
+            entry_point: data_analyst_agent_test_unit
+            named_parameters:
+              marker: unit
+              catalog: ${var.runtime_config.catalog_utility.catalog_name}
+              schema: ${var.runtime_config.catalog_utility.schema_name}
+              test_module: "cloud_databrick.tests"
+          environment_key: default
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "5"
+            dependencies:
+              - ${var.deploy_config.dbfs_wheels_path}/${var.wheel_name}
+
+
+    data_analyst_agent_test_e2e:
+      name: data_analyst_agent_test_e2e
+
+      performance_target: PERFORMANCE_OPTIMIZED
+
+      tasks:
+        - task_key: data_analyst_agent_test_e2e
+          python_wheel_task:
+            package_name: cloud_databrick
+            entry_point: data_analyst_agent_test_e2e
+            named_parameters:
+              marker: e2e
+              catalog: ${var.runtime_config.catalog_utility.catalog_name}
+              schema: ${var.runtime_config.catalog_utility.schema_name}
+              test_module: "cloud_databrick.tests"
+          environment_key: default
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "5"
+            dependencies:
+              - ${var.deploy_config.dbfs_wheels_path}/${var.wheel_name}

@@ -1,0 +1,22 @@
+# Databricks Job deployment configuration
+# Deploys the CSV ingestion job using existing cluster (non-serverless)
+
+resources:
+  jobs:
+    csv_ingestion_cluster_job:
+      name: csv_ingestion_cluster
+
+      tasks:
+        - task_key: bronze_silver_ingestion
+          python_wheel_task:
+            package_name: cloud_databrick
+            entry_point: run_ingestion
+            named_parameters:
+              catalog: ${var.runtime_config.catalog_utility.catalog_name}
+              schema: ${var.runtime_config.catalog_utility.schema_name}
+              volume_file_path: ""
+              user_id: ""
+              file_id: ""
+          libraries:
+            - whl: ${var.deploy_config.dbfs_wheels_path}/${var.wheel_name}
+          existing_cluster_id: ${var.deploy_config.cluster_id}

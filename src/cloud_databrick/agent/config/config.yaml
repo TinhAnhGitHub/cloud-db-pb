@@ -1,0 +1,43 @@
+# Unity Catalog location
+catalog_name: ae_eco_datacatalog_dev
+schema_name: kfv
+
+# Model identification
+model_name: data_analyst_agentic_app_final
+alias_model_name: champion
+
+# LLM configuration
+llm_endpoint: databricks-claude-sonnet-4-5
+
+# Agent behavior
+max_iterations: 10
+max_dataframe_rows: 10000
+
+# Streaming
+streamable: true
+
+# Scopename
+scope_name: <REDACTED_SECRET_SCOPE>
+
+image_volume: data_analyst_images
+
+sql_warehouse_id: "<REDACTED_SQL_WAREHOUSE_ID>"
+trace_table_prefix: data_analyst_agentic_app_final_tracing
+
+service_principals:
+  data_analyst_agent:
+    service_principal_name: <REDACTED_SERVICE_PRINCIPAL_ID>
+    permission_level: CAN_MANAGE
+  data_analyst_app:
+    service_principal_name: <REDACTED_SERVICE_PRINCIPAL_ID>
+    permission_level: CAN_QUERY
+
+permissions:
+  users:
+  - email: <REDACTED_USER_EMAIL>
+    permission_level: CAN_MANAGE
+
+experiment_permissions:
+  data_analyst_agent:
+    service_principal_name: <REDACTED_SERVICE_PRINCIPAL_ID>
+    permission_level: CAN_MANAGE

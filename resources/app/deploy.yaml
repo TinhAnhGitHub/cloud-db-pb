@@ -1,0 +1,18 @@
+# Databricks App Resource Definition for Bundle Deployment
+# See: https://docs.databricks.com/en/dev-tools/bundles/resources/apps.html
+#
+# NOTE: User Authorization (OBO) with x-forwarded-access-token requires
+# OAuth scopes to be declared. This is currently configured via the
+# Databricks CLI or Apps UI, not in bundle YAML:
+#   databricks apps update data-analyst-app --json '{"oauth_scopes": ["sql", "files.files_read", "files.files_read_write"]}'
+# After redeployment, the x-forwarded-access-token header will be injected.
+
+resources:
+  apps:
+    data_analyst_app:
+      name: ${var.deploy_config.app_name}
+      source_code_path: /Workspace/Users/<REDACTED_USER_EMAIL>/.bundle/cloud_databrick/dev/files/src/cloud_databrick/app
+      description: "Data Analyst App - CSV upload and chat interface"
+      permissions:
+        - user_name: ${workspace.current_user.userName}
+          level: CAN_MANAGE
